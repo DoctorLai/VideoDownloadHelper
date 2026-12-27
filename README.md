@@ -7,6 +7,10 @@
 [![Node.js](https://img.shields.io/badge/node-22.15%2B%20%7C%2024%2B-brightgreen.svg)](https://nodejs.org/)
 [![Manifest](https://img.shields.io/badge/manifest-v3-blue.svg)](video-url-parser/manifest.json)
 [![License](https://img.shields.io/github/license/DoctorLai/VideoDownloadHelper.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+
+<details>
+<summary>Repository activity and languages</summary>
 
 <!-- Repository stats -->
 
@@ -23,16 +27,18 @@
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/VideoDownloadHelper.svg)](https://github.com/DoctorLai/VideoDownloadHelper/watchers)
 [![Open Issues](https://img.shields.io/github/issues/DoctorLai/VideoDownloadHelper.svg)](https://github.com/DoctorLai/VideoDownloadHelper/issues)
 [![Open PRs](https://img.shields.io/github/issues-pr/DoctorLai/VideoDownloadHelper.svg)](https://github.com/DoctorLai/VideoDownloadHelper/pulls)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
-<!-- Store & docs -->
+</details>
+
+<!-- Chrome Web Store -->
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/ilcdiicigjaccgipndigcenjieedjohj.svg)](https://chrome.google.com/webstore/detail/simple-video-download-hel/ilcdiicigjaccgipndigcenjieedjohj)
 [![Users](https://img.shields.io/chrome-web-store/users/ilcdiicigjaccgipndigcenjieedjohj.svg)](https://chrome.google.com/webstore/detail/simple-video-download-hel/ilcdiicigjaccgipndigcenjieedjohj)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/VideoDownloadHelper)
 
 A lightweight browser extension that helps you find and download videos from a number of supported
 websites. Built and maintained by [@justyy](https://justyy.com/).
+
+[Ask DeepWiki](https://deepwiki.com/DoctorLai/VideoDownloadHelper)
 
 > **Note:** By Chrome Web Store policy, the published build does **not** support YouTube or adult
 > websites. You can still build the unpacked version yourself from this repository.
