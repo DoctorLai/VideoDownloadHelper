@@ -19,45 +19,6 @@ const getChromeVersion = () => {
     return raw ? parseInt(raw[2], 10) : false;
 };
 
-const getLocalIPs = (callback) => {
-    const ips = [];
-
-    const RTCPeerConnection = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
-
-    const pc = new RTCPeerConnection({
-        // Don't specify any stun/turn servers, otherwise you will
-        // also find your public IP addresses.
-        iceServers: [],
-    });
-    // Add a media line, this is needed to activate candidate gathering.
-    pc.createDataChannel("");
-
-    // onicecandidate is triggered whenever a candidate has been found.
-    pc.onicecandidate = function (e) {
-        if (!e.candidate) {
-            // Candidate gathering completed.
-            pc.close();
-            callback(ips);
-            return;
-        }
-        const match = /^candidate:.+ (\S+) \d+ typ/.exec(e.candidate.candidate);
-        if (!match) {
-            return;
-        }
-        const ip = match[1];
-        // avoid duplicate entries (tcp/udp)
-        if (ips.indexOf(ip) === -1) {
-            ips.push(ip);
-        }
-    };
-    pc.createOffer(
-        function (sdp) {
-            pc.setLocalDescription(sdp);
-        },
-        function onerror() {}
-    );
-};
-
 // console.log in the background page
 const bglog = (obj) => {
     if (typeof chrome !== "undefined" && chrome.runtime) {
@@ -150,6 +111,10 @@ const ValidURL = (url) => {
 };
 
 function FixURL(url) {
+    // URLs copied from HTML source still have their ampersands escaped
+    if (typeof url === "string") {
+        url = url.replace(/&(?:amp|#0*38|#x0*26);/gi, "&");
+    }
     if (url && url.length !== undefined) {
         if (url.length > 5) {
             if (url.startsWith("http:\\/\\/") || url.startsWith("https:\\/\\/")) {
@@ -315,7 +280,6 @@ const isRestrictedUrl = (url) => {
 if (typeof module !== "undefined" && typeof module.exports !== "undefined") {
     module.exports = {
         getChromeVersion,
-        getLocalIPs,
         bglog,
         readResponseAsText,
         readResponseAsJSON,

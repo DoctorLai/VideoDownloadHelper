@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                     let re = /<img\s[^>]*?src\s*=\s*['\"]([^'\"]*?)['\"][^>]*?>/ig;
                     let found = re.exec(data);
                     while (found != null) {
-                        let tmp_url = found[1];
+                        let tmp_url = FixURL(found[1]);
                         if ((tmp_url != null) && (tmp_url.length > 0)) {
                             if (tmp_url.startsWith("http://") || tmp_url.startsWith("https://")) {
                                 tmp.push(tmp_url);
@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                     let re = /src\s*=\s*['\"]([^'\"]*\.mp4?)['\"][^>]*?>/ig;
                     let found = re.exec(data);
                     while (found != null) {
-                        let tmp_url = found[1];
+                        let tmp_url = FixURL(found[1]);
                         if ((tmp_url != null) && (tmp_url.length > 0)) {
                             if (tmp_url.startsWith("http://") || tmp_url.startsWith("https://")) {
                                 tmp.push(tmp_url);

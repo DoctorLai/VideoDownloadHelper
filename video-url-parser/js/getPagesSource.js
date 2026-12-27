@@ -730,9 +730,10 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
         video_url = video_url.trim();
     }
 
-    if (video_url) {
+    // blob: URLs only work inside the page that created them
+    if (video_url && !video_url.startsWith("blob:")) {
         if (!ValidURL(video_url)) {
-            video_url = (pageurl.toLocaleLowerCase().startsWith("https") ? "https://" : "http://") + domain + video_url;
+            video_url = new URL(video_url, document.baseURI).href;
         }
     //if (ValidURL(video_url)) {
         chrome.runtime.sendMessage({

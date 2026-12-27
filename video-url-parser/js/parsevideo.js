@@ -90,7 +90,7 @@ class ParseVideo {
 
     // parse msdn.com video e.g. https://channel9.msdn.com/Events/Visual-Studio/Visual-Studio-2017-Launch/T108
     static parse_msdn_com(url, html) {
-        const re = /\<meta\s+property\s*=\s*(['"])og:video(.*)\1\s+content=(["'])(https?:\/\/[^'",]*)\3\s*\/?\>/gi;
+        const re = /\<meta\s+property\s*=\s*(['"])og:video([^'"]*)\1\s+content=(["'])(https?:\/\/[^'",]*)\3\s*\/?\>/gi;
         let found = re.exec(html);
         let video_url = [];
         while (found !== null) {
@@ -224,7 +224,7 @@ class ParseVideo {
     // parse the og:video_url in header HTML
     // e.g. <meta property="og:video:url" content="https://......." />
     static parse_header_og_video_url(url, html) {
-        const re = /\<meta\s+property\s*=\s*(['"])og:video(.*)\1\s+content=(["'])(https?:\/\/[^'",]*)\3\s*\/?\>/gi;
+        const re = /\<meta\s+property\s*=\s*(['"])og:video([^'"]*)\1\s+content=(["'])(https?:\/\/[^'",]*)\3\s*\/?\>/gi;
         let found = re.exec(html);
         let video_url = [];
         while (found !== null) {
@@ -241,7 +241,7 @@ class ParseVideo {
     // parse the video tag
     // e.g. <video id="player-html5" class='videoPlayer' src="https://ev-ph.ypncdn.com/videos/201807/10/173954251/480P_2000K_173954251.mp4?rate=141k&amp;burst=1400k&amp;validfrom=1543514700&amp;validto=1543529100&amp;hash=%2B3Po2O4r7uQZFHm7NCKaT1rMY5s%3D" x-webkit-airplay="allow" controls poster="https://di1-ph.ypncdn.com/m=eaAaaEPbaaaa/videos/201807/10/173954251/original/(m=eqgl9daaaa)(mh=nuY0nvopChJ7Fc-_)8.jpg"></video>
     static parse_video_tag_in_html(url, html) {
-        const re = /\<video(.*)src=(["'])(https?:\/\/[^'",]*)\2/gi;
+        const re = /\<video([^>]*)src=(["'])(https?:\/\/[^'",]*)\2/gi;
         let found = re.exec(html);
         let video_url = [];
         while (found !== null) {
