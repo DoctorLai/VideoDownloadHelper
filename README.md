@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/DoctorLai/VideoDownloadHelper/actions/workflows/ci.yml/badge.svg)](https://github.com/DoctorLai/VideoDownloadHelper/actions/workflows/ci.yml)
 [![Code Style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](video-url-parser/.prettierrc.json)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/node-22.15%2B%20%7C%2024%2B-brightgreen.svg)](https://nodejs.org/)
 [![Manifest](https://img.shields.io/badge/manifest-v3-blue.svg)](video-url-parser/manifest.json)
 [![License](https://img.shields.io/github/license/DoctorLai/VideoDownloadHelper.svg)](LICENSE)
 
@@ -160,7 +160,7 @@ although it is not fully tested there.
 
 ## Development
 
-Requirements: **Node.js >= 18**.
+Requirements: **Node.js 22.x (22.15 or later) or Node.js 24+**.
 
 The extension and its tooling live in `video-url-parser/`. For convenience, the repository root
 exposes the same npm scripts and delegates them into that directory, so you can work from **either**
@@ -226,8 +226,8 @@ The HTML report is written to `coverage/index.html` and the lcov report is uploa
 ## Linting & formatting
 
 Code quality is enforced with [ESLint](https://eslint.org/) (flat config) and
-[Prettier](https://prettier.io/). Both run automatically in CI on every push and pull request, across
-Node.js 18, 20 and 22.
+[Prettier](https://prettier.io/). CI runs both on Node.js 24 and tests and builds the extension
+on Node.js 22, 24 and 26.
 
 ```bash
 npm run lint

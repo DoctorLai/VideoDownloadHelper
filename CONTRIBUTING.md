@@ -54,7 +54,7 @@ directory, so you can work from **either** location.
 
 ## Development Setup
 
-Requirements: **Node.js >= 18**.
+Requirements: **Node.js 22.x (22.15 or later) or Node.js 24+**.
 
 ```bash
 # Clone your fork
