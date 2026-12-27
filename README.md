@@ -252,7 +252,8 @@ npm run format:check
 The popup UI is available in **25 languages**. Translations live in two places:
 
 - `video-url-parser/lang/<code>.js` — the popup UI strings (one object per language).
-- `video-url-parser/_locales/<locale>/messages.json` — the Chrome extension name and description.
+- `video-url-parser/_locales/<locale>/messages.json` — one folder for each language that the Chrome Web
+  Store lists for the extension.
 
 An [integrity test](video-url-parser/test/test_i18n.js) verifies that every language exposes the same
 set of keys and that each one is wired into `main.html` and `js/translate.js`. To add a new language,

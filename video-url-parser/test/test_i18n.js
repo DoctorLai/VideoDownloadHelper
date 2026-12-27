@@ -16,6 +16,12 @@ const TRANSLATE_JS = path.join(ROOT, "js", "translate.js");
 // Minimum number of languages the project promises to ship.
 const MIN_LANGUAGES = 25;
 
+// https://developer.chrome.com/docs/extensions/reference/api/i18n#locales
+const CHROME_LOCALES = (
+    "ar am bg bn ca cs da de el en en_AU en_GB en_US es es_419 et fa fi fil fr gu he hi hr hu id it ja " +
+    "kn ko lt lv ml mr ms nl no pl pt_BR pt_PT ro ru sk sl sr sv sw ta te th tr uk vi zh_CN zh_TW"
+).split(" ");
+
 // Load a lang/<code>.js file and evaluate the translation_* object it declares.
 // The lang files are plain browser scripts (no module.exports), so they are run
 // in an isolated VM context and the declared const is captured back out.
@@ -111,6 +117,11 @@ describe("i18n: _locales Chrome messages", function () {
 
     it(`ships at least ${MIN_LANGUAGES} locales`, function () {
         assert.isAtLeast(locales.length, MIN_LANGUAGES);
+    });
+
+    it("uses only locale codes that Chrome supports", function () {
+        const ignored = locales.filter((locale) => !CHROME_LOCALES.includes(locale));
+        assert.deepEqual(ignored, []);
     });
 
     locales.forEach((locale) => {

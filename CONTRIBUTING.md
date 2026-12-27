@@ -132,8 +132,11 @@ The popup UI is translated via two mechanisms:
 
 - **`video-url-parser/lang/<code>.js`** — the popup UI strings. Copy
   `lang/en-us.js`, translate each value, and keep the same set of keys.
-- **`video-url-parser/_locales/<locale>/messages.json`** — the Chrome
-  extension name/description shown in the browser.
+- **`video-url-parser/_locales/<locale>/messages.json`** — one folder for each
+  language that the Chrome Web Store lists for the extension. Chrome ignores a
+  folder unless its name is a
+  [supported locale code](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales),
+  so use `de` and not `de_DE`.
 
 When you add a **new** language to `lang/`, also:
 
