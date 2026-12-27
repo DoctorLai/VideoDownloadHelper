@@ -79,11 +79,13 @@ function vdhEscapeHtml(s) {
 
 // true when the URL points at a concrete media/file we can download directly.
 // Delegates to the shared classifier in functions.js (loaded before this file).
-function vdhIsDownloadable(url) {
+// `force` also accepts links without a media extension, except the web version's:
+// that link is a page, and requesting it shares the current page's address.
+function vdhIsDownloadable(url, force) {
     if (typeof url !== "string") {
         return false;
     }
-    return isDownloadableMediaUrl(url);
+    return isDownloadableMediaUrl(url) || (force === true && !matchesDomain(extractDomain(url), "weibomiaopai.com"));
 }
 
 // show a short, auto-dismissing toast message in the popup
@@ -138,7 +140,7 @@ function vdhMediaItem(url, index, forceDownload) {
     if (type) {
         s += "<span class='vdh-tag vdh-tag-" + type + "'>" + type + "</span> ";
     }
-    if (forceDownload || vdhIsDownloadable(url)) {
+    if (vdhIsDownloadable(url, forceDownload)) {
         s += "<button type='button' class='vdh-btn vdh-dl' data-url='" + safe + "' data-index='" + index + "'>" +
             vdhEscapeHtml(get_text("download", "Download")) + "</button> ";
     }
@@ -153,7 +155,7 @@ function vdhRenderList(titleKey, urls, forceDownload) {
         return typeof u === "string" && u.length > 0;
     });
     const title = get_text(titleKey, titleKey);
-    const anyDownloadable = forceDownload || list.some(vdhIsDownloadable);
+    const anyDownloadable = list.some((url) => vdhIsDownloadable(url, forceDownload));
     let s = "<h3>" + title + (list.length ? " (" + list.length + ")" : "") + "</h3>";
     s += "<div class='vdh-toolbar'>";
     if (anyDownloadable) {
