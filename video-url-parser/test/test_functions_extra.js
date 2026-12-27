@@ -108,6 +108,9 @@ describe("FixURL (edge cases)", function () {
     it("leaves a short string untouched", function () {
         assert.equal(FixURL("//"), "//");
     });
+    it("unescapes ampersands copied from HTML source", function () {
+        assert.equal(FixURL("https://example.com/a.mp4?x=1&amp;y=2&#038;z=3"), "https://example.com/a.mp4?x=1&y=2&z=3");
+    });
 });
 
 describe("ValidURL (edge cases)", function () {

@@ -111,6 +111,10 @@ const ValidURL = (url) => {
 };
 
 function FixURL(url) {
+    // URLs copied from HTML source still have their ampersands escaped
+    if (typeof url === "string") {
+        url = url.replace(/&(?:amp|#0*38|#x0*26);/gi, "&");
+    }
     if (url && url.length !== undefined) {
         if (url.length > 5) {
             if (url.startsWith("http:\\/\\/") || url.startsWith("https:\\/\\/")) {
