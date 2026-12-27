@@ -47,6 +47,14 @@ describe("ParseVideo.Parse (dispatch)", function () {
         const video = new ParseVideo("https://generic.example.com/watch", html);
         assert.equal(video.Parse(), "https://cdn.example.com/og.mp4");
     });
+    it("uses a site parser on subdomains of the site but not on lookalike hosts", function () {
+        const html = '{"low": "https://cdn.example.com/thumbnail"}';
+        assert.equal(
+            new ParseVideo("https://embed.ted.com/talks/x", html).Parse(),
+            "https://cdn.example.com/thumbnail"
+        );
+        assert.isNull(new ParseVideo("https://www.united.com/", html).Parse());
+    });
 });
 
 describe("parse_miaopai_com (static)", function () {

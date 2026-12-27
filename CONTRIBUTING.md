@@ -149,7 +149,7 @@ When you add a **new** language to `lang/`, also:
 
 ## Pull Request Process
 
-1. Fork the repository and create a topic branch from `master`.
+1. Fork the repository and create a topic branch from `main`.
 2. Make your change, adding tests and documentation as appropriate.
 3. Ensure `npm run check` passes locally.
 4. Open a pull request using the template and describe **what** and **why**.

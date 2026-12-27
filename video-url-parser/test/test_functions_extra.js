@@ -16,6 +16,7 @@ const {
     getLocalIPs,
     bglog,
     isRestrictedUrl,
+    matchesDomain,
 } = require("../js/functions");
 
 describe("String.prototype.TrimToLength", function () {
@@ -52,6 +53,9 @@ describe("isRestrictedUrl", function () {
     it("blocks the legacy Web Store URL", function () {
         assert.equal(isRestrictedUrl("https://chrome.google.com/webstore/detail/abc"), true);
     });
+    it("allows a host that merely starts with the Web Store host", function () {
+        assert.equal(isRestrictedUrl("https://chromewebstore.google.com.example.net/"), false);
+    });
     it("treats an empty string as restricted", function () {
         assert.equal(isRestrictedUrl(""), true);
     });
@@ -75,6 +79,23 @@ describe("extractDomain (edge cases)", function () {
     });
     it("returns an empty string for undefined", function () {
         assert.equal(extractDomain(undefined), "");
+    });
+    it("strips the trailing root dot", function () {
+        assert.equal(extractDomain("https://www.youtube.com./watch?v=1"), "youtube.com");
+    });
+    it("ignores userinfo, port, query string and fragment", function () {
+        assert.equal(extractDomain("https://user:pass@www.example.com:8080?u=a@b.com#c"), "example.com");
+    });
+});
+
+describe("matchesDomain", function () {
+    it("matches the domain itself and its subdomains", function () {
+        assert.isTrue(matchesDomain("ted.com", "ted.com"));
+        assert.isTrue(matchesDomain("embed.ted.com", "ted.com"));
+    });
+    it("rejects hosts that merely contain the domain", function () {
+        assert.isFalse(matchesDomain("united.com", "ted.com"));
+        assert.isFalse(matchesDomain("ted.com.example.net", "ted.com"));
     });
 });
 
@@ -106,6 +127,18 @@ describe("ValidURL (edge cases)", function () {
     it("accepts a backslash-escaped http URL", function () {
         assert.isTrue(ValidURL("http:\\/\\/helloacm.com/"));
     });
+    it("requires an IPv4 address or a dot before a non-numeric top-level domain", function () {
+        assert.isTrue(ValidURL("https://192.168.0.1/x"));
+        assert.isTrue(ValidURL("https://a.b.example.com./x"));
+        assert.isFalse(ValidURL("https://localhost/x"));
+        assert.isFalse(ValidURL("https://example.123/x"));
+        assert.isFalse(ValidURL("https://example..com/x"));
+    });
+    it("rejects long malformed hosts without exponential backtracking", function () {
+        this.timeout(1000);
+        assert.isFalse(ValidURL("//" + "0.0.".repeat(14) + "!"));
+        assert.isFalse(ValidURL("//a" + "0.0".repeat(28) + "!"));
+    });
 });
 
 describe("getParameterByName (edge cases)", function () {
@@ -120,6 +153,10 @@ describe("getParameterByName (edge cases)", function () {
     });
     it("decodes percent-encoded characters", function () {
         assert.equal(getParameterByName("foo", "https://example.com/?foo=bar%20baz"), "bar baz");
+    });
+    it("treats special characters in the name literally", function () {
+        assert.isNull(getParameterByName("a.b", "https://example.com/?axb=1"));
+        assert.equal(getParameterByName("a(\\", "https://example.com/?a(\\=1"), "1");
     });
 });
 
