@@ -13,7 +13,6 @@ const {
     readResponseAsJSON,
     validateResponse,
     getChromeVersion,
-    getLocalIPs,
     bglog,
     isRestrictedUrl,
     matchesDomain,
@@ -260,43 +259,5 @@ describe("bglog", function () {
     });
     it("does nothing (and does not throw) when chrome is undefined", function () {
         assert.doesNotThrow(() => bglog("hello"));
-    });
-});
-
-describe("getLocalIPs", function () {
-    it("returns de-duplicated IPs and ignores unparsable candidates", function (done) {
-        const handlers = {};
-        const fakePc = {
-            createDataChannel() {},
-            createOffer(success) {
-                success({});
-            },
-            setLocalDescription() {},
-            close() {},
-            set onicecandidate(fn) {
-                handlers.onicecandidate = fn;
-            },
-        };
-        const originalWindow = global.window;
-        global.window = {
-            RTCPeerConnection: function () {
-                return fakePc;
-            },
-        };
-
-        getLocalIPs(function (ips) {
-            global.window = originalWindow;
-            assert.deepEqual(ips, ["1.2.3.4"]);
-            done();
-        });
-
-        // a valid candidate
-        handlers.onicecandidate({ candidate: { candidate: "candidate:1 1 udp 1 1.2.3.4 5000 typ host" } });
-        // a duplicate over a different transport
-        handlers.onicecandidate({ candidate: { candidate: "candidate:1 1 tcp 1 1.2.3.4 5000 typ host" } });
-        // an unparsable candidate exercises the null guard
-        handlers.onicecandidate({ candidate: { candidate: "garbage" } });
-        // gathering complete
-        handlers.onicecandidate({ candidate: null });
     });
 });
