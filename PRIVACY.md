@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-07-03_
+_Last updated: 2026-12-27_
 
 **Simple Video Download Helper** ("the extension") is a browser extension that
 helps you find and download videos from supported websites. This document
@@ -31,17 +31,18 @@ The parsing of page content happens **on your device**. Detected media URLs are
 shown to you in the popup; they are not sent anywhere unless you explicitly
 choose to download or copy them.
 
-## Local Storage
+## Stored Settings
 
-The extension uses the browser's local extension storage to keep your
-preferences, for example:
+The extension uses the browser's extension storage (`chrome.storage.sync`) to
+keep your preferences, for example:
 
 - Selected UI language.
 - Dark mode preference.
 - An optional VIP/remote-parser API key, **if you choose to enter one**.
 
-This information stays in your browser profile and is never transmitted to the
-developer.
+If browser sync is turned on, your browser also copies these settings to your
+other signed-in devices. They are not sent to the developer, except that the API
+key is sent with requests to the remote parser described below.
 
 ## Optional Remote Parser (VIP)
 
@@ -54,7 +55,9 @@ relevant endpoints are declared under `host_permissions` in the manifest:
 
 When (and only when) you use this optional feature, the page URL you are trying
 to parse may be sent to that API so it can return candidate media URLs. If you
-do not use the VIP/remote feature, no page data leaves your browser.
+do not use the VIP/remote feature, the page URL is shared only when you click
+**Find videos on this page** in the right-click menu or the `weibomiaopai.com`
+link in the popup, which open the web version of this tool with that URL.
 
 ## Third-Party Websites
 

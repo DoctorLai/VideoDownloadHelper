@@ -258,8 +258,8 @@ Contributions are welcome! Please read the [contributing guide](CONTRIBUTING.md)
 ## Security & privacy
 
 - Found a vulnerability? Please follow the [security policy](SECURITY.md) and report it privately.
-- Curious what data the extension touches? See the [privacy policy](PRIVACY.md) — everything runs
-  locally and no personal data is collected.
+- Curious what data the extension touches? See the [privacy policy](PRIVACY.md) — pages are
+  parsed locally and no personal data is collected.
 
 ## License
 
