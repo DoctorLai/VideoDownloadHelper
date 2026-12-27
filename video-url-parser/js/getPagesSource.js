@@ -15,6 +15,10 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     const pageurl = document.location.href;
     const domain = extractDomain(pageurl);
 
+    // Fetched pages can come from another site, so parse them into an inert
+    // document. $(html) would create the elements in the current page instead.
+    const parseHtml = (html) => $(new DOMParser().parseFromString(html, "text/html"));
+
     // no youtube.com video please.
     if (matchesDomain(domain, "youtube.com")) {
         return;
@@ -127,7 +131,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
                         dataType: "html",
                         url: url1,
                         success: function(data) {
-                            let dom = $(data).find("source[type='video/mp4']");
+                            let dom = parseHtml(data).find("source[type='video/mp4']");
                             if (dom) {
                                 video_url = dom.attr('src');
                                 if (ValidURL(video_url)) {
@@ -225,7 +229,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
                         dataType: "html",
                         url: url1,
                         success: function(data) {
-                            let dom = $(data).find("source[type='video/mp4']");
+                            let dom = parseHtml(data).find("source[type='video/mp4']");
                             if (dom) {
                                 video_url = dom.attr('src');
                                 if (ValidURL(video_url)) {
@@ -553,7 +557,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
                     dataType: "html",
                     url: url1,
                     success: function(data) {
-                        let dom = $(data).find("source");
+                        let dom = parseHtml(data).find("source");
                         if (dom) {
                             video_url = dom.attr('src');
                             if (ValidURL(video_url)) {
@@ -619,7 +623,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
                     dataType: "html",
                     url: url1,
                     success: function(data) {
-                        let dom = $(data).find("div#hlsjsvod");
+                        let dom = parseHtml(data).find("div#hlsjsvod");
                         if (dom) {
                             video_url = dom.attr('data-url240');
                             if (ValidURL(video_url)) {
