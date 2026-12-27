@@ -13,8 +13,7 @@ explains what data the extension accesses and how it is used.
   developer.
 - It does **not** include analytics, advertising, or tracking of any kind.
 
-The separate [tutorial site](#tutorial-site) does use Google Analytics and Google
-AdSense.
+The separate [tutorial site](#tutorial-site) does use Google Analytics.
 
 ## Data the Extension Accesses
 
@@ -73,8 +72,9 @@ control of this extension.
 The [tutorial](https://doctorlai.github.io/VideoDownloadHelper/) is a static page on
 GitHub Pages, separate from the extension. GitHub handles requests under its
 [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-The page also loads two Google services, which receive your IP address, browser
-details, and the page address:
+The page also loads Google Analytics. It loads Google AdSense only while ads are
+turned on, and its footer then says so. Each service receives your IP address,
+browser details, and the page address:
 
 - **Google Analytics** uses cookies to count visits. Opt out with the
   [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).

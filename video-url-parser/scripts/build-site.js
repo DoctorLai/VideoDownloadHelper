@@ -5,8 +5,8 @@
  * Builds the tutorial site that CI deploys to GitHub Pages.
  *
  * Copies `docs/` to `dist/site/` at the repository root, and replaces the ADSENSE
- * comment in the page with the tag configured in `docs/site.json`. Run it via
- * `npm run build:site`.
+ * comment in the page with the tag configured in `docs/site.json`. The page's ad
+ * notice is removed while ads are off. Run it via `npm run build:site`.
  */
 
 const fs = require("fs");
@@ -30,13 +30,16 @@ function adsenseTag({ enabled, client }) {
 
 function buildSite(outDir) {
     const { adsense } = JSON.parse(fs.readFileSync(path.join(docsDir, "site.json"), "utf8"));
-    const page = fs.readFileSync(path.join(docsDir, "index.html"), "utf8");
-    const tag = adsenseTag(adsense);
+    let page = fs.readFileSync(path.join(docsDir, "index.html"), "utf8");
+    page = page.replace("<!-- ADSENSE -->", adsenseTag(adsense));
+    if (!adsense.enabled) {
+        page = page.replace(/\s*<!-- AD NOTICE -->[\s\S]*<!-- \/AD NOTICE -->/, "");
+    }
 
     fs.rmSync(outDir, { recursive: true, force: true });
     fs.cpSync(docsDir, outDir, { recursive: true, filter: (file) => path.basename(file) !== "site.json" });
     fs.copyFileSync(path.join(repoRoot, "icon.png"), path.join(outDir, "icon.png"));
-    fs.writeFileSync(path.join(outDir, "index.html"), page.replace("<!-- ADSENSE -->", tag));
+    fs.writeFileSync(path.join(outDir, "index.html"), page);
 }
 
 if (require.main === module) {

@@ -28,6 +28,7 @@ describe("tutorial site", function () {
             const localFiles = [...page.matchAll(/(?:src|href)="(?!https:|#)([^"]+)"/g)].map((m) => m[1]);
 
             assert.equal(page.includes("adsbygoogle.js"), adsense.enabled);
+            assert.equal(page.includes("Opt out of personalized ads"), adsense.enabled);
             assert.include(sitemap, `<loc>${canonical}</loc>`);
             assert.sameMembers(localFiles, ["icon.png", "popup.png"]);
             assert.includeMembers(fs.readdirSync(outDir), localFiles);
