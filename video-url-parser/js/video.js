@@ -172,7 +172,7 @@ function vdhRenderList(titleKey, urls, forceDownload) {
 
 // display video url
 function setUrlOffline(url, url2 = '') {
-    if (url.includes("weibomiaopai.com")) { // alternative
+    if (matchesDomain(extractDomain(url), "weibomiaopai.com")) { // alternative
         $('div#down').html(vdhRenderList("videos_list", [url]));
         const key = $('input#key').val().trim();
         if (key) {
@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             $('button#links').hide();
             $('button#pic').hide();
             $('button#vid').hide();
-        } else if (!domain.includes('youtube.com')) {
+        } else if (!matchesDomain(domain, 'youtube.com')) {
             let s;
             if (["zh-cn", "zh-tw"].includes($('select#lang').val())) {
                 s = 'https://weibomiaopai.com/?url=' + encodeURIComponent(pageurl);
@@ -348,7 +348,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         $("#m3u8").click(function() {
             let the_m3u8_url = prompt(".m3u8 URL (No Youtube)", m3u8_url);
             if (the_m3u8_url) {
-                if (the_m3u8_url.toLocaleLowerCase().includes("youtube.com")) {
+                if (matchesDomain(extractDomain(the_m3u8_url), "youtube.com")) {
                     alert("No Youtube!");
                 } else {
                     m3u8_url = the_m3u8_url;

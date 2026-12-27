@@ -1,5 +1,5 @@
 const { steemit_domains, max_url_length } = require( '../js/constants' ) ;
-const { extractDomain, FixURL, ValidURL, getParameterByName } = require( '../js/functions' )  ;
+const { extractDomain, matchesDomain, FixURL, ValidURL, getParameterByName } = require( '../js/functions' )  ;
 const { ParseVideo } = require( '../js/parsevideo' ) ;
 
 (function() {
@@ -16,7 +16,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     const domain = extractDomain(pageurl);
 
     // no youtube.com video please.
-    if (domain.includes("youtube.com")) {
+    if (matchesDomain(domain, "youtube.com")) {
         return;
     }
 
@@ -25,7 +25,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     let video_dom = null;
 
     // try 91p*rn.com
-    if (domain.includes("91p" + "orn.com")) {
+    if (matchesDomain(domain, "91p" + "orn.com")) {
         if (!ValidURL(video_url)) {
             // http://91p*rn.com/view_video.php?viewkey=8c78f3bad2f4b346ba9a&page=&viewtype=&category=
 
@@ -114,7 +114,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // http://michaelzzz520.tumblr.com/post/156206105600
-    if (domain.includes("tumblr.com")) {
+    if (matchesDomain(domain, "tumblr.com")) {
         if (!ValidURL(video_url)) {
             video_dom = document.querySelector("div.tumblr_video_container>iframe");
             if (video_dom) {
@@ -156,7 +156,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     // http://weibo.com/p/230444897a6a26db6d0226093f2d5819cf1e90
     // http://weibo.com/tv/v/EgaAp1dcM
     // http://weibo.com/2142058927/Eg0OBB5A5
-    if ((domain.includes("weibo.com"))||(domain.includes("video.sina.com.cn"))) {
+    if ((matchesDomain(domain, "weibo.com"))||(matchesDomain(domain, "video.sina.com.cn"))) {
         if (!ValidURL(video_url)) {
             video_dom = document.querySelector("div[node-type='common_video_player']");
             if (video_dom) {
@@ -187,7 +187,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // http://imgur.com/gallery/S8ZZWHB
-    if (domain.includes("imgur.com")) {
+    if (matchesDomain(domain, "imgur.com")) {
         if (!ValidURL(video_url)) {
             video_dom = document.querySelector("source[type='video/mp4']");
             if (video_dom) {
@@ -213,7 +213,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // https://d.tube/#!/v/movingroovin/7gdlydh0
-    if (domain.includes("d.tube")) {
+    if (matchesDomain(domain, "d.tube")) {
         if (!ValidURL(video_url)) {
             video_dom = document.querySelector("div.embed>iframe");
             if (video_dom) {
@@ -249,7 +249,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // http://m.miaopai.com/show/channel/rjHGk~4TM7hNz~lg81-uZQ__
-    if (domain.includes("miaopai.com")) {
+    if (matchesDomain(domain, "miaopai.com")) {
         if (!ValidURL(video_url)) {
             let re = /.*miaopai\.com\/show\/(.*)\.html?$/i;
             let found = re.exec(pageurl);
@@ -271,7 +271,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     // https://www.facebook.com/zhihua.lai/videos/10150166829094739/
     // https://www.facebook.com/jkforum.net/videos/1446868685325245/
     // https:\/\/video-lht6-1.xx.fbcdn.net\/v\/t43.1792-2\/16462856_1831043770510348_1355160244581302272_n.mp4?efg=eyJ2ZW5jb2RlX3RhZyI6InN2ZV9oZCJ9&oh=77bce2793ab8bbb9d67c31fca836cc65&oe=5895F4AC
-    if (domain.includes("facebook.com")) {
+    if (matchesDomain(domain, "facebook.com")) {
         if (!ValidURL(video_url)) {
             let re = /['"]?hd_src_no_ratelimit['"]?: *(['"])(https?:[^\s'",]+)\1,/ig;
             let found = re.exec(html);
@@ -319,7 +319,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // http://www.v1.cn/2017-05-10/2533977.shtml
-    if (domain.includes("v1.cn")) {
+    if (matchesDomain(domain, "v1.cn")) {
         if (!ValidURL(video_url)) {
             video_dom = document.querySelector("param[name='Flashlets']");
             if (video_dom) {
@@ -338,7 +338,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // http://www.meipai.com/media/596371059
-    if (domain.includes("meipai.com")) {
+    if (matchesDomain(domain, "meipai.com")) {
         if (!ValidURL(video_url)) {
             let tmp = "";
             video_dom = document.querySelector("meta[property='og:video:secure_url']");
@@ -397,7 +397,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // https://vimeo.com/151712690
-    if (domain.includes("vimeo.com")) {
+    if (matchesDomain(domain, "vimeo.com")) {
         if (!ValidURL(video_url)) {
             video_dom = document.querySelector("meta[property*='video']");
             if (video_dom) {
@@ -441,7 +441,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // https://www.ted.com/talks/atul_gawande_want_to_get_great_at_something_get_a_coach?language=en#t-48048
-    if (domain.includes("ted.com")) {
+    if (matchesDomain(domain, "ted.com")) {
         if (!ValidURL(video_url)) {
             let re = /{"uri":"([^"\']+)"/gi;
             let found = re.exec(html);
@@ -468,7 +468,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // http://www.pearvideo.com/video_1050733
-    if (domain.includes("pearvideo.com")) {
+    if (matchesDomain(domain, "pearvideo.com")) {
         if (!ValidURL(video_url)) {
             let re = /srcUrl="([^"\']+)"/gi;
             let found = re.exec(html);
@@ -495,7 +495,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
 
     // https://v.xiaokaxiu.com/v/fhX23JOcSbVEJOQ9LFKtOP2WBkeP1AA-.html
-    if (domain.includes("xiaokaxiu.com")) {
+    if (matchesDomain(domain, "xiaokaxiu.com")) {
         if (!ValidURL(video_url)) {
             // http://gslb.miaopai.com/stream/fhX23JOcSbVEJOQ9LFKtOP2WBkeP1AA-_m.jpg
             let re = /player.swf\?scid=([^"\'&]+)/gi;
@@ -648,7 +648,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
         }
     }
 
-    if ((!domain.includes("dailymotion.com")) && (!domain.includes("youtube.com"))) {
+    if ((!matchesDomain(domain, "dailymotion.com")) && (!matchesDomain(domain, "youtube.com"))) {
         // instagram
         if (!ValidURL(video_url)) {
             video_dom = document.querySelector("meta[property='og:video:secure_url']");
@@ -738,7 +738,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
     }
     //} else {
         // http://www.pearvideo.com/video_1050733
-        if (domain.includes("pearvideo.com")) {
+        if (matchesDomain(domain, "pearvideo.com")) {
             let tmp = [];
             let re = /[hsl]dUrl=[\"\']([^\"\']+)[\'\"]/ig;
             let found = re.exec(html);
@@ -758,7 +758,7 @@ const { ParseVideo } = require( '../js/parsevideo' ) ;
         }
 
         // http://www.dailymotion.com/video/x2bu0q2_alejandro-fernandez-tengo-ganas-de-ti-ft-christina-aguilera_music
-        if (domain.includes("dailymotion.com")) {
+        if (matchesDomain(domain, "dailymotion.com")) {
             let tmp = [];
             let re = /mp4[\'\"],[\'\"]url[\'\"]:[\'\"]([^\"\']+)[\'\"]/ig;
             let found = re.exec(html);

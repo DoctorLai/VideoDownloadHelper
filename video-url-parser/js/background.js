@@ -25,7 +25,7 @@
         if (!(u.startsWith("http://") || u.startsWith("https://"))) {
             return false;
         }
-        if (u.startsWith("https://chrome.google.com/webstore") || u.startsWith("https://chromewebstore.google.com")) {
+        if (u.startsWith("https://chrome.google.com/webstore") || u.startsWith("https://chromewebstore.google.com/")) {
             return false;
         }
         return true;
@@ -136,6 +136,14 @@ if (typeof window === "undefined" && typeof chrome !== "undefined") {
         const MENU_DOWNLOAD_MEDIA = "vdh_download_media";
         const MENU_PARSE_PAGE = "vdh_parse_page";
 
+        // Check the parsed host rather than the whole URL, which may mention
+        // youtube.com in its path or query string. functions.js is not loaded in
+        // the service worker, so matchesDomain() is not available here.
+        const isYouTubeUrl = (url) => {
+            const host = new URL(url).hostname.replace(/\.$/, "");
+            return host === "youtube.com" || host.endsWith(".youtube.com");
+        };
+
         const createMenus = () => {
             try {
                 chrome.contextMenus.removeAll(function() {
@@ -172,7 +180,7 @@ if (typeof window === "undefined" && typeof chrome !== "undefined") {
                     if (
                         pageUrl &&
                         pageUrl.indexOf("http") === 0 &&
-                        pageUrl.toLowerCase().indexOf("youtube.com") === -1
+                        !isYouTubeUrl(pageUrl)
                     ) {
                         chrome.tabs.create({
                             url: "https://weibomiaopai.com/download-video-parser.php?url=" + encodeURIComponent(pageUrl)

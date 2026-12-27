@@ -9,7 +9,14 @@
  */
 /* eslint-disable no-useless-escape */
 
-const { ValidURL, extractDomain, FixURL, VIDEO_EXTENSIONS, AUDIO_EXTENSIONS } = require("../js/functions");
+const {
+    ValidURL,
+    extractDomain,
+    matchesDomain,
+    FixURL,
+    VIDEO_EXTENSIONS,
+    AUDIO_EXTENSIONS,
+} = require("../js/functions");
 
 class ParseVideo {
     constructor(url, html = "") {
@@ -37,7 +44,7 @@ class ParseVideo {
         };
         const vKeys = Object.keys(handler);
         for (let i = 0; i < vKeys.length; ++i) {
-            if (domain.includes(vKeys[i])) {
+            if (matchesDomain(domain, vKeys[i])) {
                 video_url = handler[vKeys[i]](this.url, this.html);
                 if (ValidURL(video_url)) {
                     return video_url;
