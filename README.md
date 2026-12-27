@@ -102,8 +102,7 @@ Generic fallbacks also recognise `og:video` headers, HTML `<video src>` and `<so
 HLS `.m3u8` playlists, embedded `video_url` / `mp4` URLs, and direct links to common media files
 (`.mp4`, `.webm`, `.mkv`, `.mov`, `.mp3`, `.m4a`, …).
 
-See [tested URLs](video-url-parser/tested-urls.txt) for verified pages and
-[the wishlist](video-url-parser/todo-urls.txt) for sites we would like to support next.
+See [tested URLs](video-url-parser/tested-urls.txt) for verified pages.
 
 ## Installation
 
@@ -130,9 +129,9 @@ The content-script bundle (`video-url-parser/dist/dist.min.js`) is produced by t
 
 ### Firefox and other browsers
 
-The extension should work on Firefox via
-[Chrome Store Foxified](https://addons.mozilla.org/en-GB/firefox/addon/chrome-store-foxified/),
-although it is not fully tested there.
+The extension does not work on Firefox, which does not support the Manifest V3 service worker that it
+uses. Other Chromium-based browsers should be able to load the unpacked extension, although it is not
+tested there.
 
 ## Project structure
 

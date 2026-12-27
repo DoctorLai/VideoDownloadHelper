@@ -29,7 +29,6 @@ const EXCLUDED_ROOT_FILES = new Set([
     ".mocharc.json",
     "package.json",
     "package-lock.json",
-    "todo-urls.txt",
     "some-video-sites.txt",
 ]);
 
