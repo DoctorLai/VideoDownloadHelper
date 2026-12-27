@@ -22,7 +22,7 @@ class ParseVideo {
     // entry of video parser
     Parse() {
         const domain = extractDomain(this.url);
-        let video_url = "";
+        let video_url;
 
         const handler = {
             "miaopai.com": ParseVideo.parse_miaopai_com,
