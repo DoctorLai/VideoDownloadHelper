@@ -3,7 +3,14 @@
 "use strict";
 
 const { assert } = require("chai");
-const { FixURL, extractDomain, getParameterByName, ValidURL, ArrayIntersection } = require("../js/functions");
+const {
+    FixURL,
+    resolveUrls,
+    extractDomain,
+    getParameterByName,
+    ValidURL,
+    ArrayIntersection,
+} = require("../js/functions");
 
 describe("getParameterByName", function () {
     it("https://example.com/?a=b&c=d&e=f", function () {
@@ -35,6 +42,25 @@ describe("FixURL", function () {
     });
     it("undefined", function () {
         assert.equal(undefined, FixURL(undefined));
+    });
+});
+
+describe("resolveUrls", function () {
+    const resolve = (url, html = "") => resolveUrls([url], html, "https://www.example.com/blog/post.html")[0];
+
+    it("resolves relative links against the page's address", function () {
+        assert.equal(resolve("pics/a.png"), "https://www.example.com/blog/pics/a.png");
+        assert.equal(resolve("/a.png"), "https://www.example.com/a.png");
+        assert.equal(resolve("../a.png"), "https://www.example.com/a.png");
+    });
+    it("resolves relative links against the page's <base>", function () {
+        assert.equal(resolve("pics/a.png", '<base target="_blank" href="/">'), "https://www.example.com/pics/a.png");
+        assert.equal(resolve("a.png", "<base href=https://cdn.example.com/b/>"), "https://cdn.example.com/b/a.png");
+    });
+    it("keeps absolute, inline and malformed links", function () {
+        ["https://cdn.example.com/图.png", "data:image/gif;base64,R0lGODlhAQABAAAAACw=", "//"].forEach((url) => {
+            assert.equal(resolve(url), url);
+        });
     });
 });
 

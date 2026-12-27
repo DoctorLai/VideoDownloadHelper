@@ -360,12 +360,6 @@ document.addEventListener('DOMContentLoaded', async function() {
 
         $("#pic").click(function() {
             $('div#down').html(get_text("not_found"));
-            let domain = pageurl.replace('http://', '').replace('https://', '').replace('www.', '').split(/[/?#]/)[0];
-            if (pageurl.startsWith("http://")) {
-                domain = "http://" + domain;
-            } else if (pageurl.startsWith("https://")) {
-                domain = "https://" + domain;
-            }
             $.ajax({
                 type: "GET",
                 url: pageurl,
@@ -376,21 +370,13 @@ document.addEventListener('DOMContentLoaded', async function() {
                     while (found != null) {
                         let tmp_url = FixURL(found[1]);
                         if ((tmp_url != null) && (tmp_url.length > 0)) {
-                            if (tmp_url.startsWith("http://") || tmp_url.startsWith("https://")) {
-                                tmp.push(tmp_url);
-                            } else {
-                                if (tmp_url[0] == '/') {
-                                    tmp.push(domain + tmp_url);
-                                } else {
-                                    tmp.push(domain + '/' + tmp_url);
-                                }
-                            }
+                            tmp.push(tmp_url);
                         }
                         found = re.exec(data);
                     }
                     if (tmp.length > 0) {
                         // remove duplicate
-                        tmp = tmp.uniq();
+                        tmp = resolveUrls(tmp, data, pageurl).uniq();
                         $('div#down').html(vdhRenderList("images_list", tmp, true));
                     }
                 },
@@ -410,12 +396,6 @@ document.addEventListener('DOMContentLoaded', async function() {
 
         $("#vid").click(function() {
             $('div#down').html(get_text("not_found"));
-            let domain = pageurl.replace('http://', '').replace('https://', '').replace('www.', '').split(/[/?#]/)[0];
-            if (pageurl.startsWith("http://")) {
-                domain = "http://" + domain;
-            } else if (pageurl.startsWith("https://")) {
-                domain = "https://" + domain;
-            }
             $.ajax({
                 type: "GET",
                 url: pageurl,
@@ -426,20 +406,12 @@ document.addEventListener('DOMContentLoaded', async function() {
                     while (found != null) {
                         let tmp_url = FixURL(found[1]);
                         if ((tmp_url != null) && (tmp_url.length > 0)) {
-                            if (tmp_url.startsWith("http://") || tmp_url.startsWith("https://")) {
-                                tmp.push(tmp_url);
-                            } else {
-                                if (tmp_url[0] == '/') {
-                                    tmp.push(domain + tmp_url);
-                                } else {
-                                    tmp.push(domain + '/' + tmp_url);
-                                }
-                            }
+                            tmp.push(tmp_url);
                         }
                         found = re.exec(data);
                     }
                     const w_url = "https://weibomiaopai.com/download-video-parser.php?url=" + encodeURIComponent(pageurl);
-                    tmp = tmp.uniq();
+                    tmp = resolveUrls(tmp, data, pageurl).uniq();
                     tmp.unshift(w_url);
                     $('div#down').html(vdhRenderList("videos_list", tmp, true));
                 },
@@ -462,6 +434,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                 success: function(data) {
                     let tmp = [];
                     let re = /(https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*))/ig;
+                    data = data.replace(/&amp;/g, "&");
                     let found = re.exec(data);
                     while (found != null) {
                         let tmp_url = found[0];

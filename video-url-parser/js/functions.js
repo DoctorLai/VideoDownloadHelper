@@ -130,6 +130,21 @@ function FixURL(url) {
     return url;
 }
 
+// Make links from a page's HTML source absolute, as the browser does: relative to the
+// page's <base href> if it has one, otherwise to the page's own address.
+const resolveUrls = (urls, html, pageurl) => {
+    const resolve = (url, from) => {
+        try {
+            return new URL(url, from).href;
+        } catch {
+            return url;
+        }
+    };
+    const base = /<base\s[^<>]*?href\s*=\s*['"]?([^'"\s>]*)/i.exec(html);
+    const from = base ? resolve(base[1], pageurl) : pageurl;
+    return urls.map((url) => (/^https?:\/\//.test(url) ? url : resolve(url, from)));
+};
+
 function getParameterByName(name, url) {
     name = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
@@ -286,6 +301,7 @@ if (typeof module !== "undefined" && typeof module.exports !== "undefined") {
         validateResponse,
         getParameterByName,
         FixURL,
+        resolveUrls,
         extractDomain,
         matchesDomain,
         ValidURL,
