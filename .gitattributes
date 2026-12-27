@@ -15,7 +15,7 @@ video-url-parser/css/jquery-ui.css -text
 
 # --- Captured HTML test fixtures: data files, LF-normalized but exempt from
 # whitespace linting (their internal indentation mirrors real-world pages) ---
-video-url-parser/test/data/** -whitespace
+video-url-parser/test/data/** -whitespace linguist-vendored
 
 # --- Build output (also gitignored) ---
 video-url-parser/dist/** -text

@@ -7,6 +7,10 @@
 [![Node.js](https://img.shields.io/badge/node-22.15%2B%20%7C%2024%2B-brightgreen.svg)](https://nodejs.org/)
 [![Manifest](https://img.shields.io/badge/manifest-v3-blue.svg)](video-url-parser/manifest.json)
 [![License](https://img.shields.io/github/license/DoctorLai/VideoDownloadHelper.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+
+<details>
+<summary>Repository activity and languages</summary>
 
 <!-- Repository stats -->
 
@@ -23,21 +27,24 @@
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/VideoDownloadHelper.svg)](https://github.com/DoctorLai/VideoDownloadHelper/watchers)
 [![Open Issues](https://img.shields.io/github/issues/DoctorLai/VideoDownloadHelper.svg)](https://github.com/DoctorLai/VideoDownloadHelper/issues)
 [![Open PRs](https://img.shields.io/github/issues-pr/DoctorLai/VideoDownloadHelper.svg)](https://github.com/DoctorLai/VideoDownloadHelper/pulls)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
-<!-- Store & docs -->
+</details>
+
+<!-- Chrome Web Store -->
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/ilcdiicigjaccgipndigcenjieedjohj.svg)](https://chrome.google.com/webstore/detail/simple-video-download-hel/ilcdiicigjaccgipndigcenjieedjohj)
 [![Users](https://img.shields.io/chrome-web-store/users/ilcdiicigjaccgipndigcenjieedjohj.svg)](https://chrome.google.com/webstore/detail/simple-video-download-hel/ilcdiicigjaccgipndigcenjieedjohj)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/VideoDownloadHelper)
 
 A lightweight browser extension that helps you find and download videos from a number of supported
 websites. Built and maintained by [@justyy](https://justyy.com/).
 
-> **Note:** By Chrome Web Store policy, the published build does **not** support YouTube or adult
-> websites. You can still build the unpacked version yourself from this repository.
+[Tutorial](https://doctorlai.github.io/VideoDownloadHelper/) · [Ask DeepWiki](https://deepwiki.com/DoctorLai/VideoDownloadHelper)
 
-![Screenshot](screenshot.jpg)
+> **Note:** By Chrome Web Store policy, the published build does **not** support YouTube or adult
+> websites. You can still build the unpacked version yourself from this repository. It does not
+> support YouTube either.
+
+![The popup, listing two videos and an audio file with Download and Copy buttons](docs/popup.png)
 
 ## Table of Contents
 
@@ -95,8 +102,7 @@ Generic fallbacks also recognise `og:video` headers, HTML `<video src>` and `<so
 HLS `.m3u8` playlists, embedded `video_url` / `mp4` URLs, and direct links to common media files
 (`.mp4`, `.webm`, `.mkv`, `.mov`, `.mp3`, `.m4a`, …).
 
-See [tested URLs](video-url-parser/tested-urls.txt) for verified pages and
-[the wishlist](video-url-parser/todo-urls.txt) for sites we would like to support next.
+See [tested URLs](video-url-parser/tested-urls.txt) for verified pages.
 
 ## Installation
 
@@ -123,16 +129,16 @@ The content-script bundle (`video-url-parser/dist/dist.min.js`) is produced by t
 
 ### Firefox and other browsers
 
-The extension should work on Firefox via
-[Chrome Store Foxified](https://addons.mozilla.org/en-GB/firefox/addon/chrome-store-foxified/),
-although it is not fully tested there.
+The extension does not work on Firefox, which does not support the Manifest V3 service worker that it
+uses. Other Chromium-based browsers should be able to load the unpacked extension, although it is not
+tested there.
 
 ## Project structure
 
 ```text
 .
 ├── .github/                   # CI, issue/PR templates, dependabot
-│   ├── workflows/ci.yml       # Continuous integration pipeline
+│   ├── workflows/ci.yml       # Continuous integration and tutorial site deployment
 │   ├── dependabot.yml         # Automated dependency updates
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── CONTRIBUTING.md            # How to contribute
@@ -141,6 +147,7 @@ although it is not fully tested there.
 ├── LICENSE                    # MIT license
 ├── README.md
 ├── package.json               # Root scripts that delegate into video-url-parser/
+├── docs/                      # Tutorial site and its AdSense settings
 └── video-url-parser/          # The extension itself
     ├── manifest.json          # Manifest V3 definition
     ├── main.html              # Popup UI
@@ -189,6 +196,10 @@ Create the Chrome Web Store zip package at the repository root:
 npm run package
 ```
 
+`npm run build:site` builds the [tutorial](https://doctorlai.github.io/VideoDownloadHelper/) from
+[`docs/`](docs) into `dist/site/`. CI deploys it to GitHub Pages on pushes to `main`. To turn its ads
+on or off, or to change the AdSense client ID, edit [`docs/site.json`](docs/site.json).
+
 ## Available scripts
 
 The scripts below can be run from the repository root **or** from the `video-url-parser/` directory
@@ -204,6 +215,7 @@ The scripts below can be run from the repository root **or** from the `video-url
 | `npm run format:check`  | Verify formatting without writing changes.           |
 | `npm run check`         | Run lint, format check, coverage and build together. |
 | `npm run build`         | Produce the production bundle.                        |
+| `npm run build:site`    | Build the tutorial site into `dist/site/`.           |
 | `npm run package`       | Build and create the extension zip at the repo root. |
 
 ## Testing & coverage
@@ -239,7 +251,8 @@ npm run format:check
 The popup UI is available in **25 languages**. Translations live in two places:
 
 - `video-url-parser/lang/<code>.js` — the popup UI strings (one object per language).
-- `video-url-parser/_locales/<locale>/messages.json` — the Chrome extension name and description.
+- `video-url-parser/_locales/<locale>/messages.json` — one folder for each language that the Chrome Web
+  Store lists for the extension.
 
 An [integrity test](video-url-parser/test/test_i18n.js) verifies that every language exposes the same
 set of keys and that each one is wired into `main.html` and `js/translate.js`. To add a new language,
@@ -259,7 +272,8 @@ Contributions are welcome! Please read the [contributing guide](CONTRIBUTING.md)
 
 - Found a vulnerability? Please follow the [security policy](SECURITY.md) and report it privately.
 - Curious what data the extension touches? See the [privacy policy](PRIVACY.md) — pages are
-  parsed locally and no personal data is collected.
+  parsed locally and no personal data is collected. The tutorial site uses Google Analytics and
+  AdSense.
 
 ## License
 
@@ -279,9 +293,10 @@ If this project helps you, consider supporting it:
 
 这是一个简易的浏览器视频下载助手扩展，帮助你从受支持的网站上查找并下载视频。
 
-由于 Google 政策限制，发布到 Chrome 应用商店的版本**不支持** YouTube 以及一些成人网站。你仍然可以从本仓库自行构建并加载未打包（unpacked）的版本，或使用网页版：
+由于 Google 政策限制，发布到 Chrome 应用商店的版本**不支持** YouTube 以及一些成人网站。你仍然可以从本仓库自行构建并加载未打包（unpacked）的版本（同样不支持 YouTube），或使用网页版：
 <https://weibomiaopai.com/download-video-parser.php>
 
+- 使用教程：<https://doctorlai.github.io/VideoDownloadHelper/#zh-cn>
 - Chrome 扩展下载地址：<https://chrome.google.com/webstore/detail/simple-video-download-hel/ilcdiicigjaccgipndigcenjieedjohj>
 - 相关博文：<https://justyy.com/archives/5615>
 - 如果这个小项目对你有帮助，欢迎支持：[PayPal](https://paypal.me/doctorlai/5) · [请我喝杯咖啡](https://buymeacoffee.com/y0btg5r)

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Simple Video Download Helper tutorial: download videos in Chrome</title>
+        <meta
+            name="description"
+            content="Find the videos, audio and images on a web page in Chrome, then download them or copy their links. How to install and use Simple Video Download Helper."
+        />
+        <meta
+            name="keywords"
+            content="video download helper, download video, video downloader, save video, video URL, m3u8, HLS playlist, download images, Chrome extension, 视频下载, 下载视频, Chrome 扩展"
+        />
+        <link rel="canonical" href="https://doctorlai.github.io/VideoDownloadHelper/" />
+        <link rel="icon" href="icon.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Simple Video Download Helper tutorial: download videos in Chrome" />
+        <meta
+            property="og:description"
+            content="Find the videos, audio and images on a web page in Chrome, then download them or copy their links. How to install and use Simple Video Download Helper."
+        />
+        <meta property="og:url" content="https://doctorlai.github.io/VideoDownloadHelper/" />
+        <meta property="og:image" content="https://doctorlai.github.io/VideoDownloadHelper/popup.png" />
+        <meta name="twitter:card" content="summary" />
+        <script async src="https://doctorlai.github.io/ga.js"></script>
+        <!-- ADSENSE -->
+        <style>
+            :root {
+                color-scheme: light dark;
+                --surface: #f6f8fa;
+                --border: #d0d7de;
+                --link: #0645ad;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --surface: #252932;
+                    --border: #4b515d;
+                    --link: #8ab4f8;
+                }
+            }
+            body {
+                font:
+                    1rem / 1.65 system-ui,
+                    sans-serif;
+                max-width: 48rem;
+                margin: 2rem auto;
+                padding: 0 1rem;
+            }
+            h1,
+            h2 {
+                line-height: 1.2;
+            }
+            a,
+            a:visited {
+                color: var(--link);
+            }
+            code {
+                overflow-wrap: break-word;
+            }
+            pre {
+                background: var(--surface);
+                border-radius: 0.35rem;
+                font-size: 0.875rem;
+                overflow-x: auto;
+                padding: 0.75rem 1rem;
+            }
+            img {
+                border: 1px solid var(--border);
+                border-radius: 0.35rem;
+                height: auto;
+                max-width: 100%;
+            }
+            footer {
+                border-top: 1px solid var(--border);
+                margin-top: 2rem;
+                padding-top: 1rem;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Simple Video Download Helper tutorial</h1>
+            <p>
+                Simple Video Download Helper is a Chrome extension that finds the videos, audio and images on the page
+                you are viewing. You can then download the files or copy their links.
+            </p>
+            <p>
+                In this tutorial you install the extension, download a video from a page, and use the other buttons to
+                list images, links and playlists.
+            </p>
+            <p>
+                <a
+                    href="https://chromewebstore.google.com/detail/simple-video-download-hel/ilcdiicigjaccgipndigcenjieedjohj"
+                    >Chrome Web Store</a
+                >
+                ·
+                <a href="https://github.com/DoctorLai/VideoDownloadHelper">Source code</a>
+                · <a href="#zh-cn" lang="zh-CN">中文说明</a>
+            </p>
+        </header>
+        <main>
+            <h2>1. Install the extension</h2>
+            <p>
+                Open the extension in the
+                <a
+                    href="https://chromewebstore.google.com/detail/simple-video-download-hel/ilcdiicigjaccgipndigcenjieedjohj"
+                    >Chrome Web Store</a
+                >
+                and click <b>Add to Chrome</b>. To keep its icon in the toolbar, click the puzzle-piece icon, then the
+                pin next to <b>Simple Video Download Helper</b>.
+            </p>
+            <p>
+                To run it from the source code instead, you need Git and
+                <a href="https://nodejs.org/">Node.js</a> 24 or later (22.15+ also works). Download the code and build
+                it:
+            </p>
+            <pre tabindex="0"><code>git clone https://github.com/DoctorLai/VideoDownloadHelper.git
+cd VideoDownloadHelper/video-url-parser
+npm install
+npm run build</code></pre>
+            <p>
+                Then open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click <b>Load unpacked</b>,
+                and select the <code>video-url-parser</code> folder.
+            </p>
+
+            <h2>2. Find the videos on a page</h2>
+            <p>
+                Open a page that has a video, then click the extension's icon or press <kbd>Alt+Shift+V</kbd>. The popup
+                lists the videos and audio files that it finds, and the number on the icon shows how many there are.
+            </p>
+            <p>
+                <img
+                    src="popup.png"
+                    width="800"
+                    height="270"
+                    alt="The popup, with a list of two videos and an audio file. Each has a Download and a Copy button, and buttons above the list download or copy them all."
+                />
+            </p>
+            <p>
+                If it finds nothing, the popup shows a link to the
+                <a href="https://weibomiaopai.com/download-video-parser.php">web version</a>
+                instead. The link includes the page's address, so the web version can try the same page.
+            </p>
+
+            <h2>3. Download the files or copy their links</h2>
+            <ul>
+                <li><b>Download</b> saves a file to your download folder and names it after the page's title.</li>
+                <li><b>Copy</b> copies the link.</li>
+                <li><b>Download All</b> and <b>Copy All</b> do the same for the whole list.</li>
+            </ul>
+            <p>Only download files that the site or their owner allows you to save.</p>
+
+            <h2>4. List images, links and playlists</h2>
+            <p>The buttons at the top of the popup look for other things:</p>
+            <ul>
+                <li><b>Images</b> lists the images on the page.</li>
+                <li><b>Videos</b> lists the <code>.mp4</code> files that the page's source code mentions.</li>
+                <li><b>Links</b> lists the web addresses in the page's source code.</li>
+                <li>
+                    <b>.m3u8</b> asks for the address of a playlist, a file that splits a streamed video into short
+                    parts, and lists those parts.
+                </li>
+                <li><b>Merge Videos</b> opens an online tool that joins the parts of a video into one file.</li>
+            </ul>
+
+            <h2>5. Use the right-click menu</h2>
+            <ul>
+                <li>
+                    Right-click a video or an audio player and choose
+                    <b>Download this video / audio</b>.
+                </li>
+                <li>
+                    Right-click elsewhere on a page and choose
+                    <b>Find videos on this page</b> to open the page in the web version. This sends the page's address
+                    to that site.
+                </li>
+            </ul>
+
+            <h2>6. Change the settings</h2>
+            <p>Click the <b>Setting</b> tab in the popup:</p>
+            <ul>
+                <li><b>UI Language</b> offers 25 languages. Click <b>Save</b> after you choose one.</li>
+                <li><b>Dark Mode</b> switches the popup to dark colors.</li>
+                <li>
+                    <b>VIP Server API Key</b> is optional. With a key, the extension also sends the page's address to a
+                    remote server, which looks for the video.
+                </li>
+            </ul>
+            <p>
+                To change the keyboard shortcut, open
+                <code>chrome://extensions/shortcuts</code>.
+            </p>
+
+            <h2>If something goes wrong</h2>
+            <ul>
+                <li>
+                    <b>The popup says that the page is not supported.</b> Chrome does not let extensions read its own
+                    pages, such as <code>chrome://extensions</code>, or the Chrome Web Store. Open the popup on a normal
+                    web page.
+                </li>
+                <li><b>The popup says NO YOUTUBE.</b> The extension does not support YouTube.</li>
+                <li>
+                    <b>The popup shows only a link to the web version.</b> Some pages load a video only after you press
+                    play. Start the video, then open the popup again. Some sites stream a video without giving it an
+                    address that can be downloaded.
+                </li>
+                <li>
+                    <b>The list is full of <code>.ts</code> files.</b> They are the parts of one streamed video. The
+                    extension does not join them, but <b>Merge Videos</b> opens a tool that can.
+                </li>
+                <li>
+                    <b>The keyboard shortcut does nothing.</b> Another extension may already use it. Set a different one
+                    at <code>chrome://extensions/shortcuts</code>.
+                </li>
+            </ul>
+
+            <section id="zh-cn" lang="zh-CN">
+                <h2>中文说明</h2>
+                <p>
+                    Simple Video Download Helper 是一个 Chrome
+                    扩展，用来查找当前网页上的视频、音频和图片，然后下载文件或复制链接。
+                </p>
+                <ol>
+                    <li>
+                        在
+                        <a
+                            href="https://chromewebstore.google.com/detail/simple-video-download-hel/ilcdiicigjaccgipndigcenjieedjohj"
+                            >Chrome 应用商店</a
+                        >打开本扩展，点击<b>添加至 Chrome</b>。
+                    </li>
+                    <li>
+                        打开有视频的网页，点击扩展图标，或按
+                        <kbd>Alt+Shift+V</kbd>。弹出窗口会列出找到的视频和音频，图标上的数字是找到的数量。
+                    </li>
+                    <li>
+                        点击 <b>Download</b> 下载文件，或点击 <b>Copy</b> 复制链接。<b>Download All</b> 和
+                        <b>Copy All</b> 会处理整个列表。
+                    </li>
+                    <li>
+                        要使用中文界面，请打开
+                        <b>Setting</b>
+                        标签页，选择<b>简体中文</b>或<b>繁體中文</b>，然后点击
+                        <b>Save</b>。
+                    </li>
+                </ol>
+                <p>
+                    如果没有找到视频，可以试试<a href="https://weibomiaopai.com/download-video-parser.php">网页版</a
+                    >。本扩展不支持 YouTube。请只下载网站或版权所有者允许保存的文件。
+                </p>
+            </section>
+        </main>
+        <footer>
+            <p>
+                This page uses Google Analytics and may show Google AdSense ads. Both use cookies. The extension itself
+                has neither.
+                <a href="https://github.com/DoctorLai/VideoDownloadHelper/blob/main/PRIVACY.md#tutorial-site"
+                    >Privacy policy</a
+                >
+                ·
+                <a href="https://adssettings.google.com/">Opt out of personalized ads</a>
+            </p>
+            <p>
+                <a href="https://github.com/DoctorLai/VideoDownloadHelper/issues">Report a problem</a>
+            </p>
+        </footer>
+    </body>
+</html>

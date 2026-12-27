@@ -41,6 +41,7 @@ directory, so you can work from **either** location.
 ```text
 .
 ├── package.json               # Root scripts that delegate into video-url-parser/
+├── docs/                      # Tutorial site and its AdSense settings
 └── video-url-parser/          # The extension itself
     ├── manifest.json          # Manifest V3 definition
     ├── js/
@@ -94,6 +95,7 @@ Run these from the repository root **or** from `video-url-parser/`:
 | `npm run format`       | Format the codebase with Prettier.                |
 | `npm run format:check` | Verify formatting without writing changes.        |
 | `npm run build`        | Produce the production bundle.                     |
+| `npm run build:site`   | Build the tutorial site into `dist/site/`.         |
 | `npm run package`      | Build and create the extension zip at the repo root. |
 | `npm run check`        | Run lint, format check, coverage and build.       |
 
@@ -130,8 +132,11 @@ The popup UI is translated via two mechanisms:
 
 - **`video-url-parser/lang/<code>.js`** — the popup UI strings. Copy
   `lang/en-us.js`, translate each value, and keep the same set of keys.
-- **`video-url-parser/_locales/<locale>/messages.json`** — the Chrome
-  extension name/description shown in the browser.
+- **`video-url-parser/_locales/<locale>/messages.json`** — one folder for each
+  language that the Chrome Web Store lists for the extension. Chrome ignores a
+  folder unless its name is a
+  [supported locale code](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales),
+  so use `de` and not `de_DE`.
 
 When you add a **new** language to `lang/`, also:
 
