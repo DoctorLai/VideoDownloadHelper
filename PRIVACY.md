@@ -10,8 +10,9 @@ explains what data the extension accesses and how it is used.
 
 - The extension runs **locally in your browser**.
 - It does **not** collect, store, or transmit your personal data to the
-  developer.
-- It does **not** include analytics, advertising, or tracking of any kind.
+  developer, except for the requests to the developer's servers described below.
+- It does **not** include analytics or tracking. The popup shows links to hosting
+  offers and donation pages, which open only when you click them.
 
 The separate [tutorial site](#tutorial-site) does use Google Analytics.
 
@@ -41,6 +42,7 @@ keep your preferences, for example:
 - Selected UI language.
 - Dark mode preference.
 - An optional VIP/remote-parser API key, **if you choose to enter one**.
+- The last `.m3u8` playlist address you entered.
 
 If browser sync is turned on, your browser also copies these settings to your
 other signed-in devices. They are not sent to the developer, except that the API
@@ -60,6 +62,17 @@ to parse may be sent to that API so it can return candidate media URLs. If you
 do not use the VIP/remote feature, the page URL is shared only when you click
 **Find videos on this page** in the right-click menu or the `weibomiaopai.com`
 link in the popup, which open the web version of this tool with that URL.
+
+## Automatic Requests
+
+When you open the popup, the extension can also contact:
+
+- GitHub, for the list of tested websites.
+- The websites that host a page's playlists and embedded players, to find the
+  videos in them.
+- On one supported site, the developer's server `str.justyy.workers.dev`, to ask
+  where that site hosts its videos. The server can see your IP address and which
+  site you are on.
 
 ## Third-Party Websites
 
