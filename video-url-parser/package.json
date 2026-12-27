@@ -39,6 +39,7 @@
     "check": "npm run lint && npm run format:check && npm run coverage && npm run build",
     "dev": "webpack --mode development",
     "build": "webpack --mode production",
+    "build:site": "node scripts/build-site.js",
     "watch": "webpack --watch",
     "package": "npm run build && node scripts/package.js"
   },

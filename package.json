@@ -13,6 +13,7 @@
     "format:check": "npm --prefix video-url-parser run format:check",
     "check": "npm --prefix video-url-parser run check",
     "build": "npm --prefix video-url-parser run build",
+    "build:site": "npm --prefix video-url-parser run build:site",
     "dev": "npm --prefix video-url-parser run dev",
     "watch": "npm --prefix video-url-parser run watch",
     "package": "npm --prefix video-url-parser run package"
