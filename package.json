@@ -18,7 +18,7 @@
     "package": "npm --prefix video-url-parser run package"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^22.15.0 || >=24"
   },
   "repository": {
     "type": "git",

@@ -36,7 +36,7 @@
 - [ ] I have updated documentation where needed (README, etc.).
 - [ ] For a new site parser: I added a spec and a `tested-urls.txt` entry.
 - [ ] For a new language: I wired it into `main.html` and `js/translate.js`.
-- [ ] I have read the [CONTRIBUTING](../CONTRIBUTING.md) guidelines.
+- [ ] I have read the [CONTRIBUTING](https://github.com/DoctorLai/VideoDownloadHelper/blob/main/CONTRIBUTING.md) guidelines.
 
 ## Screenshots (if applicable)
 

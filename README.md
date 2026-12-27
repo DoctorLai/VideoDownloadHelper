@@ -220,8 +220,8 @@ Generate a coverage report (text + HTML + lcov) with [nyc](https://github.com/is
 npm run coverage
 ```
 
-The HTML report is written to `coverage/index.html` and the lcov report is uploaded to
-[Codecov](https://codecov.io/) from CI. Coverage thresholds are enforced via `.nycrc.json`.
+The HTML report is written to `coverage/index.html` and the lcov report to `coverage/lcov.info`.
+Coverage thresholds are enforced via `.nycrc.json`.
 
 ## Linting & formatting
 

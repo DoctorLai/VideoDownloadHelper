@@ -4,7 +4,7 @@
 
 Security fixes are applied to the latest released version of the extension. We
 recommend always running the most recent build from the Chrome Web Store or the
-`master` branch of this repository.
+`main` branch of this repository.
 
 | Version | Supported          |
 | ------- | ------------------ |
