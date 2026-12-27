@@ -54,7 +54,6 @@
                     console.log(message.obj);
                 break;
             }
-            return true;
         });
     }
 
