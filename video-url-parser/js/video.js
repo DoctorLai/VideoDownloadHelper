@@ -496,7 +496,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             if ((url != null) && (url.constructor == Array)) {
                 if (url.length == 1) {
                     setUrlOffline(url[0]);
-                    process_m3u8(url);
+                    process_m3u8(url[0]);
                 } else {
                     setUrlOfflineArray(url);
                 }
