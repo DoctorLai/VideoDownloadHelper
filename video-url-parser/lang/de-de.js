@@ -22,7 +22,7 @@ const translation_de_de = {
 	'ui_language': 'UI-Sprache',
 	'setting': 'Setting',
 	'log': 'Log',
-	'application': 'Bewerbung',
+	'application': 'Anwendung',
 	'last_updated': 'Last Updated',
 	'chrome_version': 'Chrome Version',
 	'api_finished': 'API beendet',
