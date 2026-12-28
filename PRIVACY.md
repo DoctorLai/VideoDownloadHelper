@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-27_
+_Last updated: 2026-12-28_
 
 **Simple Video Download Helper** ("the extension") is a browser extension that
 helps you find and download videos from supported websites. This document
