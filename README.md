@@ -269,8 +269,8 @@ Contributions are welcome! Please read the [contributing guide](CONTRIBUTING.md)
 ## Security & privacy
 
 - Found a vulnerability? Please follow the [security policy](SECURITY.md) and report it privately.
-- Curious what data the extension touches? See the [privacy policy](PRIVACY.md) — pages are
-  parsed locally and no personal data is collected. The tutorial site uses Google Analytics.
+- See the [privacy policy](PRIVACY.md) for what the extension stores, which requests it makes
+  automatically and when it shares the page URL. The tutorial site uses Google Analytics.
 
 ## License
 
