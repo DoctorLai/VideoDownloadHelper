@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     });
 
     // load settings
-    chrome.storage.sync.get('video_downloader_settings', function(data) {
+    const settingsLoaded = chrome.storage.sync.get('video_downloader_settings').then(function(data) {
         if (data && data.video_downloader_settings) {
             const settings = data.video_downloader_settings;
             const lang = settings['lang'];
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
         // translate
         ui_translate();
-    });
+    }).catch(console.error);
     // save settings when button 'save' is clicked
     $('button#setting_save_btn').click(function() {
         saveSettings();
@@ -308,8 +308,15 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
     }
 
+    // The page's results can arrive before the settings do, so listen for them now, but
+    // show them only after the code below has shown the first list.
+    let popupReady;
+    const untilReady = new Promise((resolve) => { popupReady = resolve; });
+    chrome.runtime.onMessage.addListener((request) => { untilReady.then(() => showResults(request)); });
+
     let pageurl = '';
-    let tab = await getCurrentTab();
+    // the code below uses the saved language and API key
+    const [tab] = await Promise.all([getCurrentTab(), settingsLoaded]);
     vdhPageTitle = (tab && tab.title) ? tab.title : "";
 
     //chrome.tabs.query({ currentWindow: true, active: true }, (tab) => {
@@ -465,7 +472,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     };
 
     // get video url from getPageSource.js
-    chrome.runtime.onMessage.addListener(function(request, sender) {
+    function showResults(request) {
         if (request.action == "getSource") {
             let url = JSON.parse(request.source);
             if ((url != null) && (url.constructor == Array)) {
@@ -483,7 +490,8 @@ document.addEventListener('DOMContentLoaded', async function() {
                 }
             }
         }
-    });
+    }
+    popupReady();
 
     // append tested urls to log memo
     const url = 'https://raw.githubusercontent.com/DoctorLai/VideoDownloadHelper/main/video-url-parser/tested-urls.txt';
