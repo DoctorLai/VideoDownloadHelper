@@ -79,11 +79,13 @@ function vdhEscapeHtml(s) {
 
 // true when the URL points at a concrete media/file we can download directly.
 // Delegates to the shared classifier in functions.js (loaded before this file).
-function vdhIsDownloadable(url) {
+// `force` also accepts links without a media extension, except the web version's:
+// that link is a page, and requesting it shares the current page's address.
+function vdhIsDownloadable(url, force) {
     if (typeof url !== "string") {
         return false;
     }
-    return isDownloadableMediaUrl(url);
+    return isDownloadableMediaUrl(url) || (force === true && !matchesDomain(extractDomain(url), "weibomiaopai.com"));
 }
 
 // show a short, auto-dismissing toast message in the popup
@@ -138,7 +140,7 @@ function vdhMediaItem(url, index, forceDownload) {
     if (type) {
         s += "<span class='vdh-tag vdh-tag-" + type + "'>" + type + "</span> ";
     }
-    if (forceDownload || vdhIsDownloadable(url)) {
+    if (vdhIsDownloadable(url, forceDownload)) {
         s += "<button type='button' class='vdh-btn vdh-dl' data-url='" + safe + "' data-index='" + index + "'>" +
             vdhEscapeHtml(get_text("download", "Download")) + "</button> ";
     }
@@ -153,7 +155,7 @@ function vdhRenderList(titleKey, urls, forceDownload) {
         return typeof u === "string" && u.length > 0;
     });
     const title = get_text(titleKey, titleKey);
-    const anyDownloadable = forceDownload || list.some(vdhIsDownloadable);
+    const anyDownloadable = list.some((url) => vdhIsDownloadable(url, forceDownload));
     let s = "<h3>" + title + (list.length ? " (" + list.length + ")" : "") + "</h3>";
     s += "<div class='vdh-toolbar'>";
     if (anyDownloadable) {
@@ -360,12 +362,6 @@ document.addEventListener('DOMContentLoaded', async function() {
 
         $("#pic").click(function() {
             $('div#down').html(get_text("not_found"));
-            let domain = pageurl.replace('http://', '').replace('https://', '').replace('www.', '').split(/[/?#]/)[0];
-            if (pageurl.startsWith("http://")) {
-                domain = "http://" + domain;
-            } else if (pageurl.startsWith("https://")) {
-                domain = "https://" + domain;
-            }
             $.ajax({
                 type: "GET",
                 url: pageurl,
@@ -376,21 +372,13 @@ document.addEventListener('DOMContentLoaded', async function() {
                     while (found != null) {
                         let tmp_url = FixURL(found[1]);
                         if ((tmp_url != null) && (tmp_url.length > 0)) {
-                            if (tmp_url.startsWith("http://") || tmp_url.startsWith("https://")) {
-                                tmp.push(tmp_url);
-                            } else {
-                                if (tmp_url[0] == '/') {
-                                    tmp.push(domain + tmp_url);
-                                } else {
-                                    tmp.push(domain + '/' + tmp_url);
-                                }
-                            }
+                            tmp.push(tmp_url);
                         }
                         found = re.exec(data);
                     }
                     if (tmp.length > 0) {
                         // remove duplicate
-                        tmp = tmp.uniq();
+                        tmp = resolveUrls(tmp, data, pageurl).uniq();
                         $('div#down').html(vdhRenderList("images_list", tmp, true));
                     }
                 },
@@ -410,12 +398,6 @@ document.addEventListener('DOMContentLoaded', async function() {
 
         $("#vid").click(function() {
             $('div#down').html(get_text("not_found"));
-            let domain = pageurl.replace('http://', '').replace('https://', '').replace('www.', '').split(/[/?#]/)[0];
-            if (pageurl.startsWith("http://")) {
-                domain = "http://" + domain;
-            } else if (pageurl.startsWith("https://")) {
-                domain = "https://" + domain;
-            }
             $.ajax({
                 type: "GET",
                 url: pageurl,
@@ -426,20 +408,12 @@ document.addEventListener('DOMContentLoaded', async function() {
                     while (found != null) {
                         let tmp_url = FixURL(found[1]);
                         if ((tmp_url != null) && (tmp_url.length > 0)) {
-                            if (tmp_url.startsWith("http://") || tmp_url.startsWith("https://")) {
-                                tmp.push(tmp_url);
-                            } else {
-                                if (tmp_url[0] == '/') {
-                                    tmp.push(domain + tmp_url);
-                                } else {
-                                    tmp.push(domain + '/' + tmp_url);
-                                }
-                            }
+                            tmp.push(tmp_url);
                         }
                         found = re.exec(data);
                     }
                     const w_url = "https://weibomiaopai.com/download-video-parser.php?url=" + encodeURIComponent(pageurl);
-                    tmp = tmp.uniq();
+                    tmp = resolveUrls(tmp, data, pageurl).uniq();
                     tmp.unshift(w_url);
                     $('div#down').html(vdhRenderList("videos_list", tmp, true));
                 },
@@ -462,6 +436,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                 success: function(data) {
                     let tmp = [];
                     let re = /(https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*))/ig;
+                    data = data.replace(/&amp;/g, "&");
                     let found = re.exec(data);
                     while (found != null) {
                         let tmp_url = found[0];

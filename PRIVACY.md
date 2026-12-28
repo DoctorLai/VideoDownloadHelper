@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-27_
+_Last updated: 2026-12-28_
 
 **Simple Video Download Helper** ("the extension") is a browser extension that
 helps you find and download videos from supported websites. This document
@@ -10,11 +10,11 @@ explains what data the extension accesses and how it is used.
 
 - The extension runs **locally in your browser**.
 - It does **not** collect, store, or transmit your personal data to the
-  developer.
-- It does **not** include analytics, advertising, or tracking of any kind.
+  developer, except for the requests to the developer's servers described below.
+- It does **not** include analytics or tracking. The popup shows links to hosting
+  offers and donation pages, which open only when you click them.
 
-The separate [tutorial site](#tutorial-site) does use Google Analytics and Google
-AdSense.
+The separate [tutorial site](#tutorial-site) does use Google Analytics.
 
 ## Data the Extension Accesses
 
@@ -42,6 +42,7 @@ keep your preferences, for example:
 - Selected UI language.
 - Dark mode preference.
 - An optional VIP/remote-parser API key, **if you choose to enter one**.
+- The last `.m3u8` playlist address you entered.
 
 If browser sync is turned on, your browser also copies these settings to your
 other signed-in devices. They are not sent to the developer, except that the API
@@ -62,6 +63,17 @@ do not use the VIP/remote feature, the page URL is shared only when you click
 **Find videos on this page** in the right-click menu or the `weibomiaopai.com`
 link in the popup, which open the web version of this tool with that URL.
 
+## Automatic Requests
+
+When you open the popup, the extension can also contact:
+
+- GitHub, for the list of tested websites.
+- The websites that host a page's playlists and embedded players, to find the
+  videos in them.
+- On one supported site, the developer's server `str.justyy.workers.dev`, to ask
+  where that site hosts its videos. The server can see your IP address and which
+  site you are on.
+
 ## Third-Party Websites
 
 When you download a file, your browser connects directly to the website hosting
@@ -73,8 +85,9 @@ control of this extension.
 The [tutorial](https://doctorlai.github.io/VideoDownloadHelper/) is a static page on
 GitHub Pages, separate from the extension. GitHub handles requests under its
 [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-The page also loads two Google services, which receive your IP address, browser
-details, and the page address:
+The page also loads Google Analytics. It loads Google AdSense only while ads are
+turned on, and its footer then says so. Each service receives your IP address,
+browser details, and the page address:
 
 - **Google Analytics** uses cookies to count visits. Opt out with the
   [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).
