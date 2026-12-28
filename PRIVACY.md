@@ -30,9 +30,9 @@ viewing and use a small number of browser capabilities. These are declared in
 | `contextMenus` | To provide right-click "download" and "find videos" menu entries.           |
 | `storage`      | To remember your settings (such as UI language, dark mode and API key).     |
 
-The parsing of page content happens **on your device**. Detected media URLs are
-shown to you in the popup; they are not sent anywhere unless you explicitly
-choose to download or copy them.
+The extension parses page content **on your device**. It can automatically
+[fetch playlists and embedded players](#automatic-requests) to find media URLs.
+Copying a URL puts it on your clipboard.
 
 ## Stored Settings
 
@@ -50,18 +50,12 @@ key is sent with requests to the remote parser described below.
 
 ## Optional Remote Parser (VIP)
 
-The extension can optionally use a remote parser API to help detect video URLs
-on some pages. This is **opt-in** and only used when you have configured it. The
-relevant endpoints are declared under `host_permissions` in the manifest:
+If you save a VIP API key, opening the popup on a supported page sends the key
+and the page URL to `https://video.justyy.workers.dev/api/video/` to look for
+media URLs. Without a key, the extension does not call this API.
 
-- `https://uploadbeta.com/api/*`
-- `https://video.justyy.workers.dev/api/*`
-
-When (and only when) you use this optional feature, the page URL you are trying
-to parse may be sent to that API so it can return candidate media URLs. If you
-do not use the VIP/remote feature, the page URL is shared only when you click
-**Find videos on this page** in the right-click menu or the `weibomiaopai.com`
-link in the popup, which open the web version of this tool with that URL.
+The other `host_permissions` entry, `https://uploadbeta.com/api/*`, covers the
+sample playlist offered by the **.m3u8** button.
 
 ## Automatic Requests
 
@@ -75,6 +69,10 @@ When you open the popup, the extension can also contact:
   site you are on.
 
 ## Third-Party Websites
+
+With or without a VIP key, clicking **Find videos on this page** in the
+right-click menu or the `weibomiaopai.com` link in the popup opens the web
+version and sends it the page URL.
 
 When you download a file, your browser connects directly to the website hosting
 that file. Those websites have their own privacy policies, which are outside the
