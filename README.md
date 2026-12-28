@@ -40,9 +40,7 @@ websites. Built and maintained by [@justyy](https://justyy.com/).
 
 [Tutorial](https://doctorlai.github.io/VideoDownloadHelper/) · [Ask DeepWiki](https://deepwiki.com/DoctorLai/VideoDownloadHelper)
 
-> **Note:** By Chrome Web Store policy, the published build does **not** support YouTube or adult
-> websites. You can still build the unpacked version yourself from this repository. It does not
-> support YouTube either.
+> **Note:** By Chrome Web Store policy, the extension does **not** support YouTube.
 
 ![The popup, listing two videos and an audio file with Download and Copy buttons](docs/popup.png)
 
@@ -108,7 +106,7 @@ See [tested URLs](video-url-parser/tested-urls.txt) for verified pages.
 
 ### From the Chrome Web Store
 
-Install the published (cut-down) version directly:
+Install the published version directly:
 <https://chrome.google.com/webstore/detail/simple-video-download-hel/ilcdiicigjaccgipndigcenjieedjohj>
 
 ### Load the unpacked extension
@@ -292,7 +290,9 @@ If this project helps you, consider supporting it:
 
 这是一个简易的浏览器视频下载助手扩展，帮助你从受支持的网站上查找并下载视频。
 
-由于 Google 政策限制，发布到 Chrome 应用商店的版本**不支持** YouTube 以及一些成人网站。你仍然可以从本仓库自行构建并加载未打包（unpacked）的版本（同样不支持 YouTube），或使用网页版：
+由于 Google 政策限制，本扩展**不支持** YouTube。
+
+你也可以从本仓库自行构建并加载未打包（unpacked）的版本，或使用网页版：
 <https://weibomiaopai.com/download-video-parser.php>
 
 - 使用教程：<https://doctorlai.github.io/VideoDownloadHelper/#zh-cn>
